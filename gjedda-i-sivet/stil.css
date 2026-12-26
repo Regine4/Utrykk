@@ -1,0 +1,124 @@
+@font-face { font-family: Vollkorn; src: url(fonter/vollkorn-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Vollkorn; src: url(fonter/vollkorn-latin-wght-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonter/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonter/alegreya-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonter/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  /* Farger: gran, lav, tjære, bark og bjørkeløvgult */
+  --gran: #1e3b2f;
+  --gran-lys: #3f6b55;
+  --lav: #dfe6d5;
+  --tjaere: #3d2a1c;
+  --bark: #7d5433;
+  --gul: #d9b04c;
+
+  --flate: #e3e9da;
+  --tekst: #2b2018;
+  --dempet: #5c4c3d;
+  --linje: #b7c1aa;
+  --lenke: #1e4a37;
+  --felt: #f1f4ec;
+
+  --serif: Vollkorn, Georgia, serif;
+  --sans: "Alegreya Sans", "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --flate: #211a14;
+    --tekst: #e6e4d6;
+    --dempet: #b9ad9b;
+    --linje: #4b3d30;
+    --lenke: #b3d0b6;
+    --felt: #2c231b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--flate); color: var(--tekst); font: 400 1.125rem/1.5 var(--sans); }
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+[hidden] { display: none !important; }
+.skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hopp { position: absolute; left: -999px; top: 0; z-index: 2; padding: .6rem 1rem; background: var(--gul); color: var(--tjaere); }
+.hopp:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--gul); outline-offset: 3px; }
+.samling :focus-visible { outline-color: var(--bark); }
+h2:focus { outline: none; }
+
+/* Panelet med dagens eller valgt uttrykk */
+.panel { display: grid; grid-template-columns: 152px minmax(0, 1fr); min-height: min(46rem, 88svh); background: var(--gran); color: var(--lav); }
+.band { position: relative; overflow: hidden; background: var(--tjaere); }
+.band svg { position: absolute; top: 0; left: 0; display: block; }
+.band .a { fill: var(--lav); }
+.band .b { fill: var(--gul); }
+.band .c { fill: #7fa283; }
+.band .d { fill: #b0713f; }
+.band.vev svg { animation: vev .7s steps(28) both; }
+@keyframes vev { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+.panel-innhold { display: flex; flex-direction: column; padding: 2rem clamp(1.5rem, 6vw, 6rem) 3rem; }
+.topp { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; align-items: baseline; }
+.topp h1 { font: 700 1.5rem/1.2 var(--serif); }
+.topp a { color: inherit; text-decoration: none; }
+.topp a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.topp p { color: #b5c7b4; }
+
+.oppslag { margin: auto 0; padding: 3rem 0 2rem; }
+.kontekst { color: var(--gul); font-weight: 500; }
+.kontekst a { color: var(--lav); margin-left: .75rem; }
+.oppslag h2 { max-width: 18ch; margin: 1.1rem 0 1.4rem -.03em; font: 700 clamp(2.5rem, 6.4vw, 5.25rem)/1.02 var(--serif); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.oppslag h2.lang { max-width: 24ch; font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.08; }
+.betydning { max-width: 38ch; font: 400 clamp(1.25rem, 2vw, 1.55rem)/1.4 var(--serif); }
+.eksempel { max-width: 52ch; margin-top: 1rem; font: italic 400 1.15rem/1.5 var(--serif); color: #b5c7b4; }
+.oppslag dl { max-width: 62ch; margin-top: 1.5rem; }
+.oppslag dl > div { display: grid; grid-template-columns: 5.5rem 1fr; padding: .3rem 0; }
+.oppslag dt { font-weight: 700; }
+
+.knapper { display: flex; flex-wrap: wrap; gap: .75rem; }
+.knapper button { padding: .7rem 1.2rem; border: 2px solid var(--gran-lys); border-radius: 2px; background: transparent; color: var(--lav); font: 700 1.1rem/1.2 var(--sans); cursor: pointer; }
+.knapper button:hover { border-color: var(--lav); }
+.knapper .hoved { border-color: var(--gul); background: var(--gul); color: var(--tjaere); }
+.knapper .hoved:hover { background: #e6c36b; border-color: #e6c36b; }
+.knapper [aria-pressed=true] { border-color: var(--gul); color: var(--gul); }
+
+/* Samlingen */
+.samling { max-width: 64rem; margin: 0 auto; padding: 4rem clamp(1.25rem, 4vw, 2rem) 6rem; }
+.samling > h2 { font: 700 2.25rem/1.15 var(--serif); }
+.filter { margin-top: 1.25rem; }
+.filter label[for=sok] { display: block; margin-bottom: .35rem; color: var(--dempet); }
+.filter input[type=search] { width: 100%; max-width: 32rem; padding: .65rem .8rem; border: 2px solid var(--bark); border-radius: 2px; background: var(--felt); color: inherit; font: 400 1.2rem/1.3 var(--sans); }
+.valg { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1rem; }
+.valg label { position: relative; padding: .35rem 0; cursor: pointer; border-bottom: 3px solid transparent; }
+.valg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.valg label:hover { border-color: var(--linje); }
+.valg label:has(:checked) { border-color: var(--bark); font-weight: 700; }
+.valg label:has(:focus-visible) { outline: 3px solid var(--bark); outline-offset: 3px; }
+.valg span { color: var(--dempet); font-weight: 400; }
+.antall { margin: 1.75rem 0 .5rem; color: var(--dempet); }
+
+.liste { list-style: none; border-top: 2px solid var(--bark); }
+.liste li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto; gap: .2rem 2rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--linje); }
+.liste h3 { font: 600 1.25rem/1.3 var(--serif); }
+.liste a { color: var(--lenke); text-decoration: none; }
+.liste a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.liste button { min-width: 4.5rem; min-height: 2rem; padding: 0; border: 0; background: none; color: var(--dempet); font: 500 1rem/1.3 var(--sans); text-align: right; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.liste button[aria-pressed=true] { color: var(--lenke); font-weight: 700; }
+
+@media (max-width: 46rem) {
+  .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 76px 1fr; min-height: 0; }
+  .band.vev svg { animation-name: vev-bortover; }
+  .panel-innhold { padding-top: 1.25rem; padding-bottom: 2rem; }
+  .oppslag { padding: 2.25rem 0 1.75rem; }
+  .knapper .hoved { flex: 1 0 100%; }
+  .knapper button { flex: 1; }
+  .liste li { grid-template-columns: minmax(0, 1fr) auto; }
+  .liste li p { grid-row: 2; grid-column: 1 / -1; }
+}
+@keyframes vev-bortover { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .band.vev svg { animation: none; }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gjedda i sivet – norske ord og uttrykk</title>
+  <meta name="description" content="Dagens norske uttrykk, tilfeldige ordtak og forklaringer på idiomer, gamle ord, dialektord og slang.">
+  <meta property="og:title" content="Gjedda i sivet">
+  <meta property="og:description" content="Norske ord og uttrykk, med forklaring.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1e3b2f">
+  <link rel="icon" href="favikon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonter/vollkorn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <a class="hopp" href="#samling">Hopp til ordsamlingen</a>
+
+  <div class="panel">
+    <div class="band" id="band" aria-hidden="true"></div>
+
+    <div class="panel-innhold">
+      <header class="topp">
+        <h1><a href="#">Gjedda i sivet</a></h1>
+        <p>Norske ord og uttrykk, med forklaring</p>
+      </header>
+
+      <main class="oppslag" id="oppslag" aria-live="polite">
+        <p class="kontekst" id="kontekst">Henter ordsamlingen …</p>
+        <h2 id="tittel" tabindex="-1"></h2>
+        <p class="betydning" id="betydning"></p>
+        <p class="eksempel" id="eksempel"></p>
+        <dl id="detaljer"></dl>
+      </main>
+
+      <div class="knapper" id="knapper" hidden>
+        <button type="button" class="hoved" id="tilfeldig">Tilfeldig uttrykk</button>
+        <button type="button" id="lagre" aria-pressed="false">Lagre</button>
+        <button type="button" id="del">Kopier lenke</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="samling" id="samling" aria-labelledby="samling-tittel">
+    <h2 id="samling-tittel">Hele samlingen</h2>
+
+    <form class="filter" id="filter" role="search">
+      <label for="sok">Søk i uttrykk og forklaringer</label>
+      <input type="search" id="sok" autocomplete="off" spellcheck="false">
+      <fieldset>
+        <legend class="skjult">Kategori</legend>
+        <div class="valg" id="valg"></div>
+      </fieldset>
+    </form>
+
+    <p class="antall" id="antall" role="status"></p>
+    <ul class="liste" id="liste"></ul>
+  </section>
+
+  <noscript><p class="samling">Siden trenger JavaScript for å vise ordsamlingen.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
